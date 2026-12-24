@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BancoRouteImport } from './routes/banco'
+import { Route as BookpiRouteImport } from './routes/bookpi'
+import { Route as DreamspacesRouteImport } from './routes/dreamspaces'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as UniversidadRouteImport } from './routes/universidad'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BancoRoute = BancoRouteImport.update({
+  id: '/banco',
+  path: '/banco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookpiRoute = BookpiRouteImport.update({
+  id: '/bookpi',
+  path: '/bookpi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DreamspacesRoute = DreamspacesRouteImport.update({
+  id: '/dreamspaces',
+  path: '/dreamspaces',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversidadRoute = UniversidadRouteImport.update({
+  id: '/universidad',
+  path: '/universidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/banco': typeof BancoRoute
+  '/bookpi': typeof BookpiRoute
+  '/dreamspaces': typeof DreamspacesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/universidad': typeof UniversidadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/banco': typeof BancoRoute
+  '/bookpi': typeof BookpiRoute
+  '/dreamspaces': typeof DreamspacesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/universidad': typeof UniversidadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/banco': typeof BancoRoute
+  '/bookpi': typeof BookpiRoute
+  '/dreamspaces': typeof DreamspacesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/universidad': typeof UniversidadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/banco'
+    | '/bookpi'
+    | '/dreamspaces'
+    | '/marketplace'
+    | '/universidad'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/banco'
+    | '/bookpi'
+    | '/dreamspaces'
+    | '/marketplace'
+    | '/universidad'
+  id:
+    | '__root__'
+    | '/'
+    | '/banco'
+    | '/bookpi'
+    | '/dreamspaces'
+    | '/marketplace'
+    | '/universidad'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BancoRoute: typeof BancoRoute
+  BookpiRoute: typeof BookpiRoute
+  DreamspacesRoute: typeof DreamspacesRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  UniversidadRoute: typeof UniversidadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/banco': {
+      id: '/banco'
+      path: '/banco'
+      fullPath: '/banco'
+      preLoaderRoute: typeof BancoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookpi': {
+      id: '/bookpi'
+      path: '/bookpi'
+      fullPath: '/bookpi'
+      preLoaderRoute: typeof BookpiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dreamspaces': {
+      id: '/dreamspaces'
+      path: '/dreamspaces'
+      fullPath: '/dreamspaces'
+      preLoaderRoute: typeof DreamspacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universidad': {
+      id: '/universidad'
+      path: '/universidad'
+      fullPath: '/universidad'
+      preLoaderRoute: typeof UniversidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BancoRoute: BancoRoute,
+  BookpiRoute: BookpiRoute,
+  DreamspacesRoute: DreamspacesRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  UniversidadRoute: UniversidadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

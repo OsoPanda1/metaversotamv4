@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "code",
+    "source": "ZIP React/Vite",
+    "outcome": "migrate",
+    "status": "inspected",
+    "next_action": "Importar pantallas preservando módulos"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle migration",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Crear esquema en Lovable Cloud"
+  },
+  {
+    "capability": "records",
+    "source": "No exportados",
+    "outcome": "migrate",
+    "status": "blocked",
+    "next_action": "Solicitar CSV/JSON"
+  },
+  {
+    "capability": "auth identities",
+    "source": "No exportadas",
+    "outcome": "migrate",
+    "status": "blocked",
+    "next_action": "Solicitar usuarios originales"
+  },
+  {
+    "capability": "authorization",
+    "source": "RLS original",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Verificar aislamiento"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Medios ZIP",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Registrar medios"
+  },
+  {
+    "capability": "external providers",
+    "source": "Demostraciones en pantallas",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Revisar y distinguir servicios no activos"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Sin handlers activos",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "Ninguna"
+  },
+  {
+    "capability": "callbacks",
+    "source": "OAuth",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Conectar acceso Cloud"
+  },
+  {
+    "capability": "schedules",
+    "source": "Solo helper cron",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "Ninguna"
+  },
+  {
+    "capability": "secrets",
+    "source": "Archivo .env excluido",
+    "outcome": "exclude",
+    "status": "verified",
+    "next_action": "No copiar credenciales"
+  },
+  {
+    "capability": "cutover",
+    "source": "No publicado",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Publicar tras verificar"
+  },
+  {
+    "capability": "verification",
+    "source": "Navegación y herramientas",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Pruebas y navegador"
+  }
+]
